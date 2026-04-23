@@ -287,16 +287,14 @@ import { getDatabase, ref, set, onValue, push, update, remove, get } from "https
 // 🔥 FIREBASE CONFIG — REMPLACE CES VALEURS (voir README)
 // ============================================================
 const firebaseConfig = {
-  apiKey: "AIzaSyDuXrFbRvPC0gbO9RE4ecK0yRsVbOBQTGA",
-  authDomain: "baby-guest.firebaseapp.com",
-  databaseURL: "https://baby-guest-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "baby-guest",
-  storageBucket: "baby-guest.firebasestorage.app",
-  messagingSenderId: "536381432885",
-  appId: "1:536381432885:web:2ad6eb5f20d70cc412bd7c",
-  measurementId: "G-SZH1ZPTTSK"
+  apiKey: "REMPLACE_PAR_TON_API_KEY",
+  authDomain: "REMPLACE_PAR_TON_DOMAIN.firebaseapp.com",
+  databaseURL: "https://REMPLACE_PAR_TON_PROJET-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "REMPLACE_PAR_TON_PROJET",
+  storageBucket: "REMPLACE_PAR_TON_PROJET.appspot.com",
+  messagingSenderId: "REMPLACE",
+  appId: "REMPLACE"
 };
-
 // ============================================================
 
 const fbApp = initializeApp(firebaseConfig);
@@ -513,13 +511,17 @@ function renderGuestVoters() {
   header.className = 'section-lbl';
   header.textContent = state.votes.length + ' participant(s)';
   list.appendChild(header);
-  state.votes.forEach(v => {
+  state.votes.slice().reverse().forEach(v => {
     const initials = v.name.substring(0, 2).toUpperCase();
+    const avatarClass = v.gender === 'girl' ? 'pink' : 'blue';
+    const badgeClass = v.gender === 'girl' ? 'badge-pink' : 'badge-blue';
+    const sym = v.gender === 'girl' ? '♀' : '♂';
     const chip = document.createElement('div');
     chip.className = 'voter-chip';
     chip.innerHTML =
-      '<div class="vc-avatar pink">' + initials + '</div>' +
-      '<div class="vc-name">' + escapeHtml(v.name) + '</div>';
+      '<div class="vc-avatar ' + avatarClass + '">' + initials + '</div>' +
+      '<div class="vc-name">' + escapeHtml(v.name) + '</div>' +
+      '<div class="vc-badge ' + badgeClass + '">' + sym + ' · ' + v.letter + '</div>';
     list.appendChild(chip);
   });
 }
