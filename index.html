@@ -46,11 +46,6 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
 .gender-label { font-size:14px; font-weight:600; }
 .gender-card.girl .gender-label { color:var(--pink-700); }
 .gender-card.boy .gender-label { color:var(--blue-700); }
-.alpha-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:24px; }
-.alpha-btn { aspect-ratio:1; border-radius:10px; border:1px solid var(--border); background:var(--cream); font-size:14px; font-weight:600; color:var(--text-main); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.12s; user-select:none; }
-.alpha-btn:active { transform:scale(0.95); }
-.alpha-btn.sel { background:var(--pink-500); border-color:var(--pink-500); color:#fff; }
-.alpha-btn.sel.blue { background:var(--blue-500); border-color:var(--blue-500); }
 .name-field { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; font-size:16px; color:var(--text-main); width:100%; margin-bottom:20px; outline:none; font-family:inherit; transition:border-color 0.15s; }
 .name-field::placeholder { color:var(--text-light); }
 .name-field:focus { border-color:var(--pink-300); background:#fff; }
@@ -62,19 +57,21 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
 .btn-main:disabled { opacity:0.4; cursor:not-allowed; }
 .btn-outline { width:100%; padding:13px; border-radius:var(--radius-sm); background:transparent; border:1px solid var(--border); color:var(--text-muted); font-size:14px; font-weight:500; cursor:pointer; font-family:inherit; transition:background 0.15s; }
 .btn-outline:hover { background:var(--cream); }
+.btn-secondary { width:100%; padding:13px; border-radius:var(--radius-sm); background:var(--cream); border:1px solid var(--border); color:var(--text-main); font-size:14px; font-weight:500; cursor:pointer; font-family:inherit; transition:background 0.15s; margin-bottom:10px; }
+.btn-secondary:hover { background:var(--pink-50); }
 .error-msg { font-size:13px; color:var(--danger-text); background:var(--danger-bg); border-radius:8px; padding:8px 12px; margin-bottom:14px; display:none; }
 .error-msg.show { display:block; }
 .success-msg { font-size:13px; color:var(--success-text); background:var(--success-bg); border-radius:8px; padding:8px 12px; margin-bottom:14px; display:none; }
 .success-msg.show { display:block; }
 .count-pill { display:inline-flex; align-items:center; gap:6px; background:var(--pink-50); border:1px solid var(--pink-100); border-radius:var(--radius-pill); padding:6px 14px; font-size:12px; font-weight:600; color:var(--pink-700); margin-bottom:14px; }
 .divider { border:none; border-top:0.5px solid var(--border); margin:20px 0; }
-.voters-list { max-height:280px; overflow-y:auto; margin-bottom:16px; }
+.voters-list { max-height:340px; overflow-y:auto; margin-bottom:16px; }
 .voter-chip { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--cream); border-radius:var(--radius-sm); margin-bottom:6px; font-size:14px; }
 .vc-avatar { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; flex-shrink:0; }
 .vc-avatar.pink { background:var(--pink-100); color:var(--pink-700); }
 .vc-avatar.blue { background:var(--blue-100); color:var(--blue-700); }
-.vc-name { flex:1; font-weight:500; color:var(--text-main); }
-.vc-badge { font-size:12px; font-weight:600; border-radius:var(--radius-pill); padding:3px 10px; }
+.vc-name { flex:1; font-weight:500; color:var(--text-main); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.vc-badge { font-size:12px; font-weight:600; border-radius:var(--radius-pill); padding:3px 10px; flex-shrink:0; }
 .badge-pink { background:var(--pink-100); color:var(--pink-700); }
 .badge-blue { background:var(--blue-100); color:var(--blue-700); }
 .reveal-hero { border-radius:var(--radius); padding:32px 20px; text-align:center; margin-bottom:20px; }
@@ -87,7 +84,7 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
 .reveal-hero.girl .reveal-big { color:var(--pink-700); }
 .reveal-hero.boy .reveal-big { color:var(--blue-700); }
 .reveal-letter-label { font-size:13px; color:var(--text-muted); margin-bottom:6px; }
-.reveal-letter-big { display:inline-block; background:#fff; border-radius:14px; padding:10px 20px; font-size:32px; font-weight:700; color:var(--text-main); margin-top:4px; }
+.reveal-letter-big { display:inline-block; background:#fff; border-radius:14px; padding:10px 20px; font-size:28px; font-weight:700; color:var(--text-main); margin-top:4px; }
 .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
 .stat-box { background:var(--cream); border-radius:var(--radius-sm); padding:14px 8px; text-align:center; }
 .stat-n { font-size:24px; font-weight:700; color:var(--text-main); line-height:1.1; }
@@ -95,8 +92,10 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
 .score-row { display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:var(--radius-sm); border:0.5px solid var(--border); margin-bottom:6px; font-size:14px; background:#fff; }
 .score-rank { width:24px; height:24px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--text-muted); flex-shrink:0; }
 .score-rank.gold { background:#FFE9B0; color:#8A5A00; }
-.score-name { flex:1; font-weight:500; color:var(--text-main); }
-.score-ok,.score-half,.score-no { border-radius:var(--radius-pill); padding:3px 10px; font-size:11px; font-weight:600; }
+.score-info { flex:1; min-width:0; }
+.score-name { font-weight:500; color:var(--text-main); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.score-guess { font-size:12px; color:var(--text-muted); margin-top:2px; }
+.score-ok,.score-half,.score-no { border-radius:var(--radius-pill); padding:3px 10px; font-size:11px; font-weight:600; flex-shrink:0; }
 .score-ok { background:var(--success-bg); color:var(--success-text); }
 .score-half { background:var(--warning-bg); color:var(--warning-text); }
 .score-no { background:var(--danger-bg); color:var(--danger-text); }
@@ -116,10 +115,31 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
 .home-card:hover { border-color:var(--pink-300); }
 .home-card h3 { font-size:16px; margin-bottom:6px; color:var(--text-main); }
 .home-card p { font-size:13px; color:var(--text-muted); }
-.loading { text-align:center; padding:40px 20px; color:var(--text-muted); font-size:14px; }
 .status-live { display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--success-text); margin-left:6px; }
 .status-live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--success-text); animation:pulse 1.5s ease-in-out infinite; }
 @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+/* Stepper (progress steps) */
+.stepper { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:24px; }
+.step-dot { width:28px; height:28px; border-radius:50%; background:var(--cream); border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--text-muted); transition:all 0.2s; }
+.step-dot.active { background:var(--blue-500); border-color:var(--blue-500); color:#fff; }
+.step-dot.done { background:var(--success-bg); border-color:var(--success-bg); color:var(--success-text); }
+.step-line { flex:0 0 24px; height:1.5px; background:var(--border); }
+.step-line.done { background:var(--success-text); }
+.step-hint { text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:20px; font-weight:500; }
+.vote-step { display:none; }
+.vote-step.active { display:block; }
+.btn-row { display:grid; grid-template-columns:1fr 2fr; gap:10px; }
+.btn-row .btn-secondary, .btn-row .btn-main { margin-bottom:0; }
+
+/* Suggestion hint below name input */
+.input-hint { font-size:12px; color:var(--text-muted); margin-top:-12px; margin-bottom:20px; padding-left:4px; }
+
+/* Alphabet grid (kept for admin config only) */
+.alpha-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:24px; }
+.alpha-btn { aspect-ratio:1; border-radius:10px; border:1px solid var(--border); background:var(--cream); font-size:14px; font-weight:600; color:var(--text-main); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.12s; user-select:none; }
+.alpha-btn:active { transform:scale(0.95); }
+.alpha-btn.sel { background:var(--pink-500); border-color:var(--pink-500); color:#fff; }
 </style>
 </head>
 <body>
@@ -178,8 +198,9 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
           <div class="gender-label">Garçon</div>
         </div>
       </div>
-      <div class="section-lbl">Première lettre du prénom</div>
-      <div class="alpha-grid" id="alpha-setup"></div>
+      <div class="section-lbl">Prénom du bébé</div>
+      <input class="name-field" type="text" id="setup-baby-name" placeholder="Ex: Mathilde" maxlength="30" autocomplete="off">
+      <div class="input-hint">Les invités tenteront de deviner ce prénom exact (ou sa première lettre).</div>
       <button class="btn-main" onclick="launchGame()">Créer la partie</button>
     </div>
   </div>
@@ -235,25 +256,53 @@ html,body { height:100%; background:var(--bg); font-family:-apple-system,BlinkMa
       <div class="screen-sub">Devinez et gagnez !</div>
     </div>
     <div class="body">
-      <div class="error-msg" id="vote-error"></div>
-      <div class="success-msg" id="vote-success"></div>
       <div id="vote-form">
-        <input class="name-field" type="text" id="voter-name" placeholder="Votre prénom..." maxlength="25" autocomplete="off">
-        <div class="section-lbl">Fille ou garçon ?</div>
-        <div class="gender-row">
-          <div class="gender-card girl" onclick="voteGender('girl')">
-            <div class="gender-icon">♀</div>
-            <div class="gender-label">Fille</div>
+        <div class="stepper">
+          <div class="step-dot active" id="step-dot-1">1</div>
+          <div class="step-line" id="step-line-1"></div>
+          <div class="step-dot" id="step-dot-2">2</div>
+          <div class="step-line" id="step-line-2"></div>
+          <div class="step-dot" id="step-dot-3">3</div>
+        </div>
+        <div class="step-hint" id="step-hint">Étape 1 sur 3</div>
+        <div class="error-msg" id="vote-error"></div>
+
+        <div class="vote-step active" id="vote-step-1">
+          <div class="section-lbl">Qui es-tu ?</div>
+          <input class="name-field" type="text" id="voter-name" placeholder="Ton prénom..." maxlength="25" autocomplete="off">
+          <div class="input-hint">C'est ton prénom à toi, pas celui du bébé 😉</div>
+          <button class="btn-main blue" onclick="nextStep(1)">Continuer</button>
+        </div>
+
+        <div class="vote-step" id="vote-step-2">
+          <div class="section-lbl">Ton pronostic : fille ou garçon ?</div>
+          <div class="gender-row">
+            <div class="gender-card girl" onclick="voteGender('girl')">
+              <div class="gender-icon">♀</div>
+              <div class="gender-label">Fille</div>
+            </div>
+            <div class="gender-card boy" onclick="voteGender('boy')">
+              <div class="gender-icon">♂</div>
+              <div class="gender-label">Garçon</div>
+            </div>
           </div>
-          <div class="gender-card boy" onclick="voteGender('boy')">
-            <div class="gender-icon">♂</div>
-            <div class="gender-label">Garçon</div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="prevStep(2)">← Retour</button>
+            <button class="btn-main blue" onclick="nextStep(2)">Continuer</button>
           </div>
         </div>
-        <div class="section-lbl">Première lettre du prénom ?</div>
-        <div class="alpha-grid" id="alpha-vote"></div>
-        <button class="btn-main blue" onclick="submitVote()">Valider mon vote</button>
+
+        <div class="vote-step" id="vote-step-3">
+          <div class="section-lbl">Quel prénom pour le bébé ?</div>
+          <input class="name-field" type="text" id="guess-baby-name" placeholder="Ex: Mathilde, Léo, Sofia..." maxlength="30" autocomplete="off">
+          <div class="input-hint">Propose le prénom que tu imagines. Tu gagneras "Parfait" s'il est exact, ou "Bonne lettre" si la première lettre est bonne.</div>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="prevStep(3)">← Retour</button>
+            <button class="btn-main blue" onclick="submitVote()">Valider mon vote</button>
+          </div>
+        </div>
       </div>
+
       <div id="vote-done" style="display:none;">
         <div class="reveal-hero" style="background:var(--cream); border:2px solid var(--border);">
           <div class="reveal-icon" style="background:var(--success-bg); color:var(--success-text);">✓</div>
@@ -296,20 +345,18 @@ const firebaseConfig = {
   appId: "1:536381432885:web:2ad6eb5f20d70cc412bd7c",
   measurementId: "G-SZH1ZPTTSK"
 };
-
 // ============================================================
 
 const fbApp = initializeApp(firebaseConfig);
 const db = getDatabase(fbApp);
 
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-
 let state = {
   role: null,
   partyId: null,
   isAdmin: false,
-  secret: { gender: null, letter: null },
-  currentVote: { gender: null, letter: null },
+  secret: { gender: null, babyName: null },
+  currentVote: { name: null, gender: null, babyName: null },
+  voteStep: 1,
   votes: [],
   myVoteKey: null
 };
@@ -319,6 +366,10 @@ let partyUnsub = null;
 
 function genPartyId() {
   return Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+function normalizeName(s) {
+  return (s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 function saveLocal() {
@@ -338,32 +389,12 @@ function loadLocal() {
   } catch(e) { return null; }
 }
 
-function buildAlphabet(containerId, colorClass, onSelect) {
-  const c = document.getElementById(containerId);
-  c.innerHTML = '';
-  LETTERS.forEach(letter => {
-    const btn = document.createElement('div');
-    btn.className = 'alpha-btn';
-    btn.id = containerId + '-' + letter;
-    btn.textContent = letter;
-    btn.onclick = () => {
-      document.querySelectorAll('#' + containerId + ' .alpha-btn').forEach(x => x.classList.remove('sel', 'blue'));
-      btn.classList.add('sel');
-      if (colorClass === 'blue') btn.classList.add('blue');
-      onSelect(letter);
-    };
-    c.appendChild(btn);
-  });
-}
-
-buildAlphabet('alpha-setup', 'pink', l => state.secret.letter = l);
-buildAlphabet('alpha-vote', 'blue', l => state.currentVote.letter = l);
-
 window.setupGender = function(g) {
   state.secret.gender = g;
   document.querySelectorAll('#s-setup .gender-card').forEach(c => c.classList.remove('sel'));
   document.querySelector('#s-setup .gender-card.' + g).classList.add('sel');
 };
+
 window.voteGender = function(g) {
   state.currentVote.gender = g;
   document.querySelectorAll('#s-vote .gender-card').forEach(c => c.classList.remove('sel'));
@@ -411,9 +442,12 @@ function cleanup() {
 }
 
 window.launchGame = async function() {
+  const babyName = document.getElementById('setup-baby-name').value.trim();
   if (!state.secret.gender) return showError('setup-error', 'Choisis le sexe du bébé.');
-  if (!state.secret.letter) return showError('setup-error', 'Choisis la première lettre du prénom.');
+  if (!babyName) return showError('setup-error', 'Entre le prénom du bébé.');
+  if (babyName.length < 2) return showError('setup-error', 'Le prénom doit faire au moins 2 lettres.');
 
+  state.secret.babyName = babyName;
   const partyId = genPartyId();
   state.partyId = partyId;
   state.isAdmin = true;
@@ -474,13 +508,17 @@ window.shareNative = function() {
   if (navigator.share) {
     navigator.share({
       title: 'Baby Guess',
-      text: 'Devine le sexe et la première lettre du prénom du bébé !',
+      text: 'Devine le sexe et le prénom du bébé !',
       url: url
     }).catch(() => {});
   } else {
     window.copyLink();
   }
 };
+
+function getBabyFirstLetter(v) {
+  return (v.babyName || '').trim().charAt(0).toUpperCase();
+}
 
 function renderAdminVoters() {
   document.getElementById('admin-vote-count').textContent = state.votes.length;
@@ -491,16 +529,17 @@ function renderAdminVoters() {
   }
   list.innerHTML = '';
   state.votes.slice().reverse().forEach(v => {
-    const initials = v.name.substring(0, 2).toUpperCase();
+    const initials = (v.name || '').substring(0, 2).toUpperCase();
     const avatarClass = v.gender === 'girl' ? 'pink' : 'blue';
     const badgeClass = v.gender === 'girl' ? 'badge-pink' : 'badge-blue';
     const sym = v.gender === 'girl' ? '♀' : '♂';
+    const guess = v.babyName || '—';
     const chip = document.createElement('div');
     chip.className = 'voter-chip';
     chip.innerHTML =
       '<div class="vc-avatar ' + avatarClass + '">' + initials + '</div>' +
-      '<div class="vc-name">' + escapeHtml(v.name) + '</div>' +
-      '<div class="vc-badge ' + badgeClass + '">' + sym + ' · ' + v.letter + '</div>';
+      '<div class="vc-name">' + escapeHtml(v.name) + ' <span style="color:var(--text-muted); font-weight:400;">→ ' + escapeHtml(guess) + '</span></div>' +
+      '<div class="vc-badge ' + badgeClass + '">' + sym + '</div>';
     list.appendChild(chip);
   });
 }
@@ -514,39 +553,75 @@ function renderGuestVoters() {
   header.textContent = state.votes.length + ' participant(s)';
   list.appendChild(header);
   state.votes.slice().reverse().forEach(v => {
-    const initials = v.name.substring(0, 2).toUpperCase();
+    const initials = (v.name || '').substring(0, 2).toUpperCase();
     const avatarClass = v.gender === 'girl' ? 'pink' : 'blue';
     const badgeClass = v.gender === 'girl' ? 'badge-pink' : 'badge-blue';
     const sym = v.gender === 'girl' ? '♀' : '♂';
+    const guess = v.babyName || '—';
     const chip = document.createElement('div');
     chip.className = 'voter-chip';
     chip.innerHTML =
       '<div class="vc-avatar ' + avatarClass + '">' + initials + '</div>' +
-      '<div class="vc-name">' + escapeHtml(v.name) + '</div>' +
-      '<div class="vc-badge ' + badgeClass + '">' + sym + ' · ' + v.letter + '</div>';
+      '<div class="vc-name">' + escapeHtml(v.name) + ' <span style="color:var(--text-muted); font-weight:400;">→ ' + escapeHtml(guess) + '</span></div>' +
+      '<div class="vc-badge ' + badgeClass + '">' + sym + '</div>';
     list.appendChild(chip);
   });
 }
 
 function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-window.submitVote = async function() {
-  const name = document.getElementById('voter-name').value.trim();
-  if (!name) return showError('vote-error', 'Entre ton prénom.');
-  if (state.votes.some(v => v.name.toLowerCase() === name.toLowerCase())) {
-    return showError('vote-error', 'Ce prénom a déjà voté.');
+function updateStepper(step) {
+  for (let i = 1; i <= 3; i++) {
+    const dot = document.getElementById('step-dot-' + i);
+    dot.classList.remove('active', 'done');
+    if (i < step) dot.classList.add('done');
+    else if (i === step) dot.classList.add('active');
   }
-  if (!state.currentVote.gender) return showError('vote-error', 'Choisis fille ou garçon.');
-  if (!state.currentVote.letter) return showError('vote-error', 'Choisis une lettre.');
+  for (let i = 1; i <= 2; i++) {
+    const line = document.getElementById('step-line-' + i);
+    line.classList.toggle('done', i < step);
+  }
+  document.querySelectorAll('.vote-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('vote-step-' + step).classList.add('active');
+  document.getElementById('step-hint').textContent = 'Étape ' + step + ' sur 3';
+  state.voteStep = step;
+}
+
+window.nextStep = function(currentStep) {
+  if (currentStep === 1) {
+    const name = document.getElementById('voter-name').value.trim();
+    if (!name) return showError('vote-error', 'Entre ton prénom.');
+    if (state.votes.some(v => normalizeName(v.name) === normalizeName(name))) {
+      return showError('vote-error', 'Quelqu\'un a déjà voté avec ce prénom.');
+    }
+    state.currentVote.name = name;
+    updateStepper(2);
+  } else if (currentStep === 2) {
+    if (!state.currentVote.gender) return showError('vote-error', 'Choisis fille ou garçon.');
+    updateStepper(3);
+    setTimeout(() => document.getElementById('guess-baby-name').focus(), 100);
+  }
+};
+
+window.prevStep = function(currentStep) {
+  if (currentStep > 1) updateStepper(currentStep - 1);
+};
+
+window.submitVote = async function() {
+  const babyName = document.getElementById('guess-baby-name').value.trim();
+  if (!babyName) return showError('vote-error', 'Propose un prénom pour le bébé.');
+  if (babyName.length < 2) return showError('vote-error', 'Le prénom doit faire au moins 2 lettres.');
+
+  state.currentVote.babyName = babyName;
 
   try {
     const newVoteRef = push(ref(db, 'parties/' + state.partyId + '/votes'));
     await set(newVoteRef, {
-      name,
+      name: state.currentVote.name,
       gender: state.currentVote.gender,
-      letter: state.currentVote.letter,
+      babyName: state.currentVote.babyName,
       ts: Date.now()
     });
     state.myVoteKey = newVoteRef.key;
@@ -575,19 +650,23 @@ function renderReveal() {
   const gLabel = g === 'girl' ? 'fille' : 'garçon';
   const gArticle = g === 'girl' ? 'une' : 'un';
   const gSymbol = g === 'girl' ? '♀' : '♂';
+  const babyName = state.secret.babyName || '';
+  const firstLetter = babyName.charAt(0).toUpperCase();
 
   document.getElementById('reveal-hero-container').innerHTML =
     '<div class="reveal-hero ' + g + '">' +
       '<div class="reveal-icon">' + gSymbol + '</div>' +
       '<div class="reveal-big">C\'est ' + gArticle + ' ' + gLabel + ' !</div>' +
-      '<div class="reveal-letter-label">Son prénom commence par</div>' +
-      '<div class="reveal-letter-big">' + state.secret.letter + '</div>' +
+      '<div class="reveal-letter-label">Son prénom est</div>' +
+      '<div class="reveal-letter-big">' + escapeHtml(babyName) + '</div>' +
     '</div>';
 
   let perfect = 0, goodGender = 0;
   state.votes.forEach(v => {
-    if (v.gender === state.secret.gender && v.letter === state.secret.letter) perfect++;
-    if (v.gender === state.secret.gender) goodGender++;
+    const okG = v.gender === state.secret.gender;
+    const okName = normalizeName(v.babyName) === normalizeName(babyName);
+    if (okG && okName) perfect++;
+    if (okG) goodGender++;
   });
 
   document.getElementById('stats-grid').innerHTML =
@@ -597,24 +676,36 @@ function renderReveal() {
 
   const scored = state.votes.map(v => {
     const okG = v.gender === state.secret.gender;
-    const okL = v.letter === state.secret.letter;
-    return { ...v, okG, okL, score: (okG ? 2 : 0) + (okL ? 1 : 0) };
-  }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    const okName = normalizeName(v.babyName) === normalizeName(babyName);
+    const okLetter = getBabyFirstLetter(v) === firstLetter;
+    let score = 0;
+    if (okG) score += 2;
+    if (okName) score += 3;
+    else if (okLetter) score += 1;
+    return { ...v, okG, okName, okLetter, score };
+  }).sort((a, b) => b.score - a.score || (a.name || '').localeCompare(b.name || ''));
 
   const list = document.getElementById('scores-list');
   list.innerHTML = '';
   scored.forEach((v, i) => {
     let badge, cls;
-    if (v.okG && v.okL) { badge = 'Parfait !'; cls = 'score-ok'; }
+    if (v.okG && v.okName) { badge = 'Parfait !'; cls = 'score-ok'; }
+    else if (v.okG && v.okLetter) { badge = 'Bon sexe + lettre'; cls = 'score-half'; }
     else if (v.okG) { badge = 'Bon sexe'; cls = 'score-half'; }
-    else if (v.okL) { badge = 'Bonne lettre'; cls = 'score-half'; }
+    else if (v.okName) { badge = 'Bon prénom'; cls = 'score-half'; }
+    else if (v.okLetter) { badge = 'Bonne lettre'; cls = 'score-half'; }
     else { badge = 'Raté'; cls = 'score-no'; }
-    const rankCls = i === 0 && v.okG && v.okL ? 'score-rank gold' : 'score-rank';
+
+    const rankCls = i === 0 && v.score >= 3 ? 'score-rank gold' : 'score-rank';
+    const sym = v.gender === 'girl' ? '♀' : '♂';
     const row = document.createElement('div');
     row.className = 'score-row';
     row.innerHTML =
       '<div class="' + rankCls + '">' + (i+1) + '</div>' +
-      '<div class="score-name">' + escapeHtml(v.name) + '</div>' +
+      '<div class="score-info">' +
+        '<div class="score-name">' + escapeHtml(v.name) + '</div>' +
+        '<div class="score-guess">' + sym + ' · ' + escapeHtml(v.babyName || '') + '</div>' +
+      '</div>' +
       '<div class="' + cls + '">' + badge + '</div>';
     list.appendChild(row);
   });
@@ -675,6 +766,7 @@ async function joinAsGuest(partyId) {
     if (data.revealed) {
       setTimeout(() => { renderReveal(); showScreen('reveal'); }, 500);
     } else {
+      updateStepper(1);
       showScreen('vote');
     }
   } catch(e) {
